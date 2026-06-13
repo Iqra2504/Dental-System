@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmileCare Dental | Premium Clinic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-hover: #38bdf8;
+            --secondary: #0c4a6e;
+            --bg-color: #020617;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(56, 189, 248, 0.2);
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.1), transparent 25%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.5rem; }
+        .logo h1 {
+            font-size: 1.75rem; font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex; gap: 0.5rem; background: rgba(15, 23, 42, 0.8);
+            padding: 0.4rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-links button {
+            background: transparent; border: none; color: var(--text-muted);
+            font-weight: 600; font-size: 0.95rem; cursor: pointer;
+            padding: 0.6rem 1.2rem; border-radius: 8px; transition: all 0.3s ease;
+        }
+        .nav-links button:hover { color: var(--text-main); }
+        .nav-links button.active {
+            color: white; background: rgba(14, 165, 233, 0.2);
+            border: 1px solid rgba(14, 165, 233, 0.5);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
+        .view-section { display: none; animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .view-section.active { display: block; }
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 4rem; padding: 4rem 0; min-height: 70vh;
+        }
+        .hero-content { flex: 1; }
+        .hero-content h2 {
+            font-size: 3.8rem; font-weight: 800; line-height: 1.1;
+            margin-bottom: 1.5rem; color: #ffffff; letter-spacing: -1px;
+        }
+        .hero-content p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 480px; }
+        .hero-image { flex: 1; position: relative; }
+        .hero-image img {
+            width: 100%; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.25);
+            transition: transform 0.5s ease; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-image img:hover { transform: scale(1.02) translateY(-10px); }
+        .glass-badge {
+            position: absolute; bottom: -20px; left: -20px;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px);
+            padding: 1rem 2rem; border-radius: 100px; font-weight: 700;
+            color: #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid rgba(56, 189, 248, 0.3); animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Features Section */
+        .features-section { padding: 4rem 0; display: flex; flex-direction: column; gap: 6rem; }
+        .feature-card { display: flex; align-items: center; gap: 4rem; }
+        .feature-card.reversed { flex-direction: row-reverse; }
+        .feature-image { flex: 1; border-radius: 24px; overflow: hidden; position: relative; }
+        .feature-image::after {
+            content: ''; position: absolute; inset: 0; border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1); pointer-events: none;
+        }
+        .feature-image img {
+            width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease;
+        }
+        .feature-image:hover img { transform: scale(1.05); }
+        .feature-text { flex: 1; }
+        .feature-text h3 {
+            font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .feature-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        .feature-list { list-style: none; }
+        .feature-list li {
+            font-size: 1.1rem; font-weight: 500; margin-bottom: 0.8rem;
+            color: #cbd5e1; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* Booking Section & Form */
+        .booking-section { padding: 5rem 0; margin-top: 2rem; }
+        .booking-header { text-align: center; margin-bottom: 3rem; }
+        .booking-header h2 { font-size: 2.8rem; font-weight: 800; }
+        .booking-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .glass-card {
+            background: var(--card-bg); backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px; padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .form-card { max-width: 800px; margin: 0 auto; }
+        .form-row { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-group { flex: 1; }
+        label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 500; color: #94a3b8; }
+        input, select {
+            width: 100%; padding: 1rem 1.2rem; background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+            color: var(--text-main); font-size: 1rem; transition: all 0.3s ease;
+        }
+        input:focus, select:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); transform: translateY(-2px);
+            background: rgba(2, 6, 23, 0.8);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb); color: white;
+            border: none; padding: 1rem 2rem; border-radius: 12px; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2); margin-top: 1rem;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(14, 165, 233, 0.4); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.05); color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.1); padding: 0.6rem 1.2rem;
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+        /* Messages */
+        .message { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; text-align: center; font-weight: 600; animation: fadeIn 0.3s ease; }
+        .message.success { background: rgba(16, 185, 129, 0.1); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .message.error { background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* Doctor View & Tables */
+        .doctor-header { text-align: center; margin-bottom: 3rem; padding-top: 2rem; }
+        .doctor-header h2 { font-size: 2.8rem; font-weight: 800; }
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .table-header h3 { font-size: 1.5rem; font-weight: 700; }
+        
+        .table-responsive {
+            overflow-x: auto; background: rgba(2, 6, 23, 0.4); border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1.2rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { background: rgba(255,255,255,0.02); color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+        .patient-name { font-weight: 700; color: #e2e8f0; }
+        .contact-info { color: #94a3b8; font-weight: 500; }
+        
+        /* Badges */
+        .badge { padding: 0.4rem 0.8rem; border-radius: 100px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+        .date-badge { background: rgba(14, 165, 233, 0.15); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.3); }
+        .reason-badge { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+        .spinner {
+            display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%; border-top-color: white; animation: spin 1s infinite; margin-right: 8px; vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        footer { text-align: center; padding: 3rem; color: var(--text-muted); font-weight: 500; }
+
+        @media (max-width: 768px) {
+            .hero-section { flex-direction: column; text-align: center; padding: 2rem 0; }
+            .hero-content h2 { font-size: 2.8rem; }
+            .feature-card, .feature-card.reversed { flex-direction: column; }
+            .form-row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span style="font-size: 1.5rem;">🦷</span>
+            <h1>SmileCare</h1>
+        </div>
+        <div class="nav-links">
+            <button onclick="switchView('patient')" id="btn-patient" class="active">Discover & Book</button>
+            <button onclick="switchView('doctor')" id="btn-doctor">Doctor Portal</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Patient View -->
+        <section id="patient-view" class="view-section active">
+            
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h2>Your Perfect Smile Starts Here</h2>
+                    <p>Experience pain-free dentistry with our world-class specialists and state-of-the-art technology.</p>
+                    <button class="btn-primary" style="width: auto;" onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})">Book Appointment Now</button>
+                </div>
+                <div class="hero-image">
+                    <!-- High quality Unsplash image for live web display -->
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Perfect Smile">
+                    <div class="glass-badge">⭐ 5.0 Rated Clinic</div>
+                </div>
+            </div>
+
+            <!-- Features / Procedures Section -->
+            <div class="features-section">
+                <div class="feature-card reversed">
+                    <div class="feature-text">
+                        <h3>Advanced Procedures</h3>
+                        <p>We offer a wide range of premium dental procedures, from routine cleanings to complex restorative surgeries. Our team ensures a comfortable, anxiety-free experience every single time.</p>
+                        <ul class="feature-list">
+                            <li>✔️ Painless Root Canals</li>
+                            <li>✔️ Laser Teeth Whitening</li>
+                            <li>✔️ Invisible Aligners</li>
+                        </ul>
+                    </div>
+                    <div class="feature-image">
+                        <!-- High quality Unsplash procedure image -->
+                        <img src="https://images.unsplash.com/photo-1598256989800-fea5f95ab9ac?auto=format&fit=crop&w=800&q=80" alt="Dental Procedure">
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-image">
+                        <!-- High quality Unsplash machine image -->
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="State of the art dental machines">
+                    </div>
+                    <div class="feature-text">
+                        <h3>State-of-the-Art Machines</h3>
+                        <p>Our clinic is equipped with the latest in dental technology. We use 3D imaging, digital scanners, and AI-assisted diagnostics to provide precision care that simply wasn't possible a decade ago.</p>
+                        <ul class="feature-list">
+                            <li>✔️ 3D CBCT Scanners</li>
+                            <li>✔️ AI Diagnostics</li>
+                            <li>✔️ Quiet, Modern Drill Tech</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Booking Form -->
+            <div id="booking-section" class="booking-section">
+                <div class="booking-header">
+                    <h2>Ready for a Consultation?</h2>
+                    <p>Secure your spot today. It only takes 60 seconds.</p>
+                </div>
+                <div class="card form-card glass-card">
+                    <form id="booking-form" onsubmit="bookAppointment(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Full Name</label>
+                                <input type="text" id="patientName" placeholder="e.g., John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientEmail">Email Address</label>
+                                <input type="email" id="patientEmail" placeholder="e.g., john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="e.g., (555) 123-4567" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Preferred Date</label>
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reason">Reason for Visit</label>
+                                <select id="reason" required>
+                                    <option value="">Select a reason...</option>
+                                    <option value="Checkup & Cleaning">Checkup & Cleaning</option>
+                                    <option value="Toothache">Toothache / Pain</option>
+                                    <option value="Whitening">Teeth Whitening</option>
+                                    <option value="Consultation">Surgical Consultation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" id="submitBtn">Confirm Appointment</button>
+                        <div id="booking-message" class="message hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor View -->
+        <section id="doctor-view" class="view-section hidden">
+            <div class="doctor-header">
+                <h2>Doctor Dashboard</h2>
+                <p>Manage all upcoming patient appointments directly from Google Sheets.</p>
+            </div>
+
+            <div class="card table-card glass-card">
+                <div class="table-header">
+                    <h3>Appointments Database</h3>
+                    <button onclick="fetchAppointments()" class="btn-secondary">Refresh Data</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Contact Info</th>
+                                <th>Scheduled Date</th>
+                                <th>Procedure / Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-list">
+                            <!-- Appointments will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SmileCare Premium Dental. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function switchView(view) {
+            document.getElementById('patient-view').classList.toggle('active', view === 'patient');
+            document.getElementById('patient-view').classList.toggle('hidden', view !== 'patient');
+            
+            document.getElementById('doctor-view').classList.toggle('active', view === 'doctor');
+            document.getElementById('doctor-view').classList.toggle('hidden', view !== 'doctor');
+            
+            document.getElementById('btn-patient').classList.toggle('active', view === 'patient');
+            document.getElementById('btn-doctor').classList.toggle('active', view === 'doctor');
+
+            if (view === 'doctor') {
+                fetchAppointments();
+            }
+            window.scrollTo(0,0);
+        }
+
+        function bookAppointment(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageEl = document.getElementById('booking-message');
+            const submitBtn = document.getElementById('submitBtn');
+
+            const data = {
+                patientName: document.getElementById('patientName').value,
+                patientEmail: document.getElementById('patientEmail').value,
+                phone: document.getElementById('phone').value,
+                appointmentDate: document.getElementById('appointmentDate').value,
+                reason: document.getElementById('reason').value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Processing...';
+
+            // Google Apps Script built-in connection function
+            if (typeof google !== 'undefined' && google.script) {
+                google.script.run
+                    .withSuccessHandler(function(response) {
+                        messageEl.innerHTML = '✨ ' + response.message;
+                        messageEl.className = 'message success';
+                        messageEl.classList.remove('hidden');
+                        if (response.success) form.reset();
+                        
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Confirm Appointment';
+                        setTimeout(() => messageEl.classList.add('hidden'), 5000);
+                    })
+                    .withFailureHandler(function(error) {
+                        messageEl.innerHTML = '❌ Connection Error: ' + error.message;
+                        messageEl.className = 'message error';
+                        messageEl.classList.remove('hidden');
+                        
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Confirm Appointment';
+                    })
+                    .bookAppointment(data);
+            } else {
+                // Fallback testing mode if opened locally instead of Google Scripts
+                messageEl.innerHTML = '❌ To save data permanently, you must deploy this code via Google Apps Script (see walkthrough).<br><br><i>✨ Demo successful (data saved locally for testing).</i>';
+                messageEl.className = 'message success';
+                messageEl.classList.remove('hidden');
+                
+                const mockDb = JSON.parse(localStorage.getItem('mockAppts') || '[]');
+                mockDb.push(data);
+                localStorage.setItem('mockAppts', JSON.stringify(mockDb));
+                form.reset();
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirm Appointment';
+            }
+        }
+
+        function fetchAppointments() {
+            const listEl = document.getElementById('appointments-list');
+            listEl.innerHTML = '<tr><td colspan="4" class="text-center" style="padding: 2rem;"><span class="spinner dark"></span> Syncing with Google Sheets...</td></tr>';
+            
+            if (typeof google !== 'undefined' && google.script) {
+                google.script.run
+                    .withSuccessHandler(function(data) {
+                        if (data.length === 0) {
+                            listEl.innerHTML = '<tr><td colspan="4" class="text-center empty-state" style="padding:3rem;">No appointments found in the Google Sheet.</td></tr>';
+                            return;
+                        }
+                        renderTable(listEl, data);
+                    })
+                    .withFailureHandler(function(error) {
+                        listEl.innerHTML = '<tr><td colspan="4" class="text-center error-text" style="padding:3rem;">Failed to connect to Google Sheets.</td></tr>';
+                    })
+                    .getAppointments();
+            } else {
+                // Mock fetch if running locally
+                const data = JSON.parse(localStorage.getItem('mockAppts') || '[]');
+                if (data.length === 0) {
+                    listEl.innerHTML = '<tr><td colspan="4" class="text-center empty-state" style="padding:3rem;">Google Apps Script not connected. Deploy to Google to see live data.</td></tr>';
+                    return;
+                }
+                renderTable(listEl, data);
+            }
+        }
+
+        function renderTable(listEl, data) {
+            listEl.innerHTML = data.map(app => `
+                <tr>
+                    <td><div class="patient-name">${app.patientName}</div></td>
+                    <td>
+                        <div class="contact-info">📞 ${app.phone}</div>
+                        <div class="contact-info" style="font-size: 0.85em; margin-top: 4px;">✉️ ${app.patientEmail || app.email || 'N/A'}</div>
+                    </td>
+                    <td><span class="badge date-badge">📅 ${app.appointmentDate}</span></td>
+                    <td><span class="badge reason-badge">${app.reason}</span></td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
